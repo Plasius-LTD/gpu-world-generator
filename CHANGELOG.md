@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Strengthen tokenless publication with a pinned npm client, an immediate current-main check and isolated OIDC publishing configuration.
+- Resolve the existing development process launcher to compatible patched versions and verify batch-argument boundaries.
+
 ## [0.1.2] - 2026-11-22
 
 - Refresh supported npm dependency and security tooling baselines; preserve runtime API contracts (weekly maintenance, 2026-11-22).
