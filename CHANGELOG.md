@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Reject invalid hex ring counts with `RangeError` in `generateHexGrid` and `generateTemperateMixedForest`. This pre-1.0 minor change preserves the forest's nullish default of six and all valid grids.
+
 ## [0.1.3] - 2026-12-02
 
 - Strengthen tokenless publication with a pinned npm client, an immediate current-main check and isolated OIDC publishing configuration.

@@ -256,6 +256,12 @@ const workerWgsl = await loadWorkerWgsl();
 const shaderCode = await assembleWorkerWgsl(workerWgsl, { debug: true });
 ```
 
+## Hex grid radius
+
+`generateHexGrid(radius, level)` counts rings around the centre. Pass a non-negative safe integer. Radii 0, 1 and 2 produce 1, 7 and 19 cells respectively. Budget for `1 + 3 * radius * (radius + 1)` cells before calling. A valid number can still exceed available memory.
+
+`generateTemperateMixedForest` uses six rings (127 cells) when `radius` is omitted, undefined or null. Zero selects only the centre. Both generators throw `RangeError` for invalid ring counts, including fractions, negative values, non-finite numbers, unsafe integers and strings. Check inputs before upgrading if you relied on empty or partial grids.
+
 ## Usage (Temperate Mixed Forest)
 ```js
 import { generateTemperateMixedForest } from "@plasius/gpu-world-generator";
