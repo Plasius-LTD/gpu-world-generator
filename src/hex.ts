@@ -17,6 +17,9 @@ export function axialToWorld(q: number, r: number, sizeMeters: number) {
 }
 
 export function generateHexGrid(radius: number, level = 0): HexCell[] {
+  if (!Number.isSafeInteger(radius) || radius < 0) {
+    throw new RangeError("Hex grid radius must be a non-negative safe integer.");
+  }
   const cells: HexCell[] = [];
   for (let q = -radius; q <= radius; q += 1) {
     const r1 = Math.max(-radius, -q - radius);

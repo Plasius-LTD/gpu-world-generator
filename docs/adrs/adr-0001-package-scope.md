@@ -12,7 +12,11 @@ Create `@plasius/gpu-world-generator` as a standalone package that ships:
 - TypeScript utilities for hex grid generation and buffer packing.
 - Biome id mappings and plan documentation.
 
+Validate discrete ring counts once in `generateHexGrid` before iteration. Fractions can create non-axial coordinates and non-finite inputs can prevent loop progress. Require a non-negative safe integer and throw `RangeError` without coercion or rounding. The forest generator applies its existing nullish default first. Physical distances are unaffected.
+
 ## Consequences
 - We can iterate on terrain synthesis independently of rendering and HUD work.
 - Future shader jobs (rivers, roads, foliage) can live in the same package.
 - Consumers should load WGSL via `?raw` for bundlers or `loadTerrainWgsl` for direct fetch.
+- Callers budget for quadratic cell growth. Validation is unconditional and introduces no I/O.
+- The existing backend control `ops.cross-repo-review-remediation.enabled` governs promotion and consumer adoption after normal checks. Pause adoption when disabled or unavailable. Restore the last validated consumer pin to roll back.

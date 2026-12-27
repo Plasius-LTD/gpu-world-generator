@@ -10,6 +10,7 @@ import {
   defaultFieldParams,
   encodeTerrainParams,
   generateHexGrid,
+  generateTemperateMixedForest,
   hexAreaFromSide,
   hexSideFromArea,
   packHexCells,
@@ -34,6 +35,36 @@ test("generateHexGrid uses canonical hex cell count", () => {
   const cells = generateHexGrid(radius, level);
   assert.equal(cells.length, 3 * radius * (radius + 1) + 1);
   assert.ok(cells.every((cell) => cell.level === level));
+});
+
+test("generateHexGrid preserves axial order and metadata for discrete radii", () => {
+  assert.equal(generateHexGrid(0).length, 1);
+  const cells = generateHexGrid(1, 3);
+  assert.deepEqual(cells.map(({ q, r }) => [q, r]), [
+    [-1, 0], [-1, 1], [0, -1], [0, 0], [0, 1], [1, -1], [1, 0],
+  ]);
+  assert.ok(cells.every(({ level, flags }) => level === 3 && flags === 0));
+});
+
+test("generateHexGrid rejects invalid radii without coercion", () => {
+  for (const radius of [-1, 1.5, NaN, -Infinity, "2", null, undefined]) {
+    assert.throws(() => generateHexGrid(radius), RangeError);
+  }
+});
+
+test("temperate forest applies the same radius validation", () => {
+  for (const radius of [1.5, -1, NaN, -Infinity, "2"]) {
+    assert.throws(() => generateTemperateMixedForest({ radius }), RangeError);
+  }
+});
+
+test("temperate forest keeps zero distinct from the default six rings", () => {
+  const options = { seed: 42 };
+  const forest = generateTemperateMixedForest(options);
+  assert.equal(forest.cells.length, 127);
+  assert.deepEqual(forest, generateTemperateMixedForest({ ...options, radius: 6 }));
+  assert.deepEqual(forest, generateTemperateMixedForest({ ...options, radius: null }));
+  assert.equal(generateTemperateMixedForest({ ...options, radius: 0 }).cells.length, 1);
 });
 
 test("buildHexLevels produces descending level specs", () => {
