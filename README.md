@@ -76,6 +76,35 @@ mutable edit log can preserve the accepted world/ledger conservation rule.
 Dirty-address derivation includes the one-metre local sampling halo, including
 wrapped seam neighbours, so cached meshes cannot retain stale boundary samples.
 
+### Bounded civil stock and transport epoch
+
+`advanceWorldCivilTransportEpochV2` advances exactly one host-authored world
+day over a pinned regional settlement/road index. Explicit ordered production,
+local demand, road transport and maintenance operations consume actual stock
+and finite shared segment capacity. Road wear persists across days, can block
+movement, and is recovered only by authored material-consuming repair; host
+closures cannot be cleared by the reducer. Each result reports unmet demand,
+exact closed integer stock/wear ledgers and deterministic immutable hashes.
+
+```js
+import { advanceWorldCivilTransportEpochV2 } from "@plasius/gpu-world-generator";
+
+const next = await advanceWorldCivilTransportEpochV2({
+  snapshot,
+  expectedAtlasRevision: snapshot.atlasRevision,
+  expectedRegionalContentHash: snapshot.regionalContentHash,
+  expectedRevision: snapshot.revision,
+  toWorldDay: snapshot.worldDay + 1,
+  regional, // trusted pinned prior regional index
+  operations, // trusted host-authored ordered daily schedule
+});
+```
+
+See [civil transport epoch design](./docs/design/civil-transport-epoch.md)
+for operation rules, shared road limitations and three-year replay evidence.
+This reducer does not control NPCs, authorize stock, determine economic rates,
+commit ledger entries, advance clocks or mutate a live world.
+
 ### Bounded physical cave materialization preview
 
 `previewWorldCavePhysicalMaterializationV2` verifies a pinned sparse cave

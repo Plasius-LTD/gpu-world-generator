@@ -16,5 +16,6 @@
 - [ADR-0014: Authored Regional Culture and Settlement Road Index](./adr-0014-authored-regional-civil-bake.md)
 - [ADR-0015: Verified Bounded Layer Composition](./adr-0015-bounded-layer-manifest.md)
 - [ADR-0016: Bounded City Physical-Contact Preview](./adr-0016-city-physical-preview.md)
-- [ADR-0019: Exact City Stage Settlement Candidates](./adr-0019-city-stage-settlement.md)
 - [ADR-0017: Bounded Physical Cave Materialization Preview](./adr-0017-cave-physical-materialization.md)
+- [ADR-0018: Bounded Civil Stock, Transport and Road Wear Epoch](./adr-0018-civil-transport-epoch.md)
+- [ADR-0019: Exact City Stage Settlement Candidates](./adr-0019-city-stage-settlement.md)

@@ -31,3 +31,5 @@ export * from "./world-city-preview";
 export * from "./world-city-stage-settlement";
 
 export * from "./world-cave-physical-preview";
+
+export * from "./world-civil-transport-epoch";
