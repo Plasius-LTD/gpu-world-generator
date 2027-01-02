@@ -134,7 +134,8 @@ function sameTuple(a:readonly number[],b:readonly number[]):boolean{return a.len
 function freezeAddress(a:WorldLocalZoneAddress):WorldLocalZoneAddress {
   return Object.freeze({zone:Object.freeze({tile:Object.freeze({tx:a.zone.tile.tx,tz:a.zone.tile.tz}),zx:a.zone.zx,zz:a.zone.zz}),lx:a.lx,lz:a.lz});
 }
-function sourceCopy(source:WorldCitySourceV2):WorldCitySourceV2 {
+/** Copy and validate one host-supplied city slab, including its editable mask. */
+export function snapshotWorldCityPreviewSourceV2(source:WorldCitySourceV2):WorldCitySourceV2 {
   if(source.schemaVersion!==2||source.worldId!=="origin-shard"||source.chunk.schemaVersion!==1) throw new Error("Invalid city source identity");
   const atlasRevision=token(source.atlasRevision,"atlas revision");
   const editRevision=integer(source.editRevision,0,Number.MAX_SAFE_INTEGER,"edit revision");
@@ -170,8 +171,10 @@ async function sourceDigest(source:WorldCitySourceV2):Promise<string>{
   return digest({schemaVersion:source.schemaVersion,worldId:source.worldId,atlasRevision:source.atlasRevision,editRevision:source.editRevision,
     localZone:source.localZone,slabY:source.slabY,occupancy:occupancy(source.chunk),editableMask:Array.from(source.editableMask)});
 }
+/** Canonical physical occupancy pin, independent of the selected edit revision. */
+export async function hashWorldCityPreviewOccupancyV2(source:WorldCitySourceV2):Promise<string>{return digest(occupancy(snapshotWorldCityPreviewSourceV2(source).chunk));}
 /** Compute the canonical occupancy/mask pin of a host-owned, cell-centred local slab. */
-export async function hashWorldCityPreviewSourceV2(source:WorldCitySourceV2):Promise<string>{return sourceDigest(sourceCopy(source));}
+export async function hashWorldCityPreviewSourceV2(source:WorldCitySourceV2):Promise<string>{return sourceDigest(snapshotWorldCityPreviewSourceV2(source));}
 function flood<T>(root:T,key:(v:T)=>string,next:(v:T)=>readonly T[]):Set<string>{
   const seen=new Set<string>([key(root)]),queue=[root];
   for(let i=0;i<queue.length;i++) for(const n of next(queue[i]!)) if(!seen.has(key(n))){seen.add(key(n));queue.push(n);}
@@ -182,7 +185,7 @@ function flood<T>(root:T,key:(v:T)=>string,next:(v:T)=>readonly T[]):Set<string>
  * quote, rights, hydrology solve, structural dynamics or authoritative commit. */
 export async function previewWorldCityConstructionV2(input:WorldCityPreviewInputV2):Promise<WorldCityPreviewV2>{
   if(input.schemaVersion!==2) throw new Error("Invalid city preview schema");
-  const source=sourceCopy(input.source);
+  const source=snapshotWorldCityPreviewSourceV2(input.source);
   const atlasRevision=token(input.expectedAtlasRevision,"expected atlas revision");
   const editRevision=integer(input.expectedEditRevision,0,Number.MAX_SAFE_INTEGER,"expected edit revision");
   const expectedSourceHash=token(input.expectedSourceHash,"source hash",SHA);

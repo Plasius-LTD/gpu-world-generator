@@ -135,6 +135,40 @@ See the [city physical preview design](./docs/design/city-physical-preview.md).
 This preview does not grant rights, price or reserve resources, simulate
 structural loads/hydrology, mutate world state or perform cross-slab work.
 
+### Exact physical stage settlement candidates
+
+After an authenticated host has approved a work-order stage separately, use
+`prepareWorldCityStageSettlementV2` with the original pinned preview input,
+the current trusted slab, selected receipts and the approved stage decision.
+It independently replays preceding stages, verifies the current edit
+revision, occupancy/mask and selected receipt chain, and produces one exact
+cell delta, material cell counts, resulting slab and native collider with
+before/after hashes. `revalidateWorldCityStageSettlementV2` recomputes under
+the current host evidence before the host's atomic application.
+
+```js
+const candidate = await prepareWorldCityStageSettlementV2({
+  previewInput: immutableOriginalPlan,
+  currentSource: authenticatedCurrentSlab,
+  selectedReceipts: authenticatedSelectedChain,
+  approval: authenticatedStageApproval,
+});
+const checked = await revalidateWorldCityStageSettlementV2(
+  freshlyReadHostEvidence,
+  candidate.receipt,
+);
+// The host alone may compare-and-select checked using its durable authority.
+```
+
+Same snapshot/approval gives the same receipt, not two commits. The next
+stage requires the selected prior receipt and advanced revision. The latest
+stage can be explicitly inverted using the separately approved
+`prepareWorldCityStageRollbackV2` and `revalidateWorldCityStageRollbackV2`;
+the physical revision advances rather than rewinds, and a new plan is needed
+after compensation. No storage, player-input approval, ACL, reservation,
+rate, financial/refund/salvage or world-application authority is provided.
+See [exact stage design](./docs/design/city-stage-settlement.md).
+
 ### Verified bounded v2 layer composition
 
 `composeWorldAtlasLayerManifestV2` independently replays bounded cave,
