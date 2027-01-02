@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] - 2027-01-02
+
 - Add bounded civil stock/transport/maintenance daily epochs with shared road wear and capacity, explicit unmet demand and exact conservation (#74).
 - Add bounded physical cave carving/support and stitched voxel collision preview across loaded horizontal-wrap and vertical slab boundaries (#46).
 - Add bounded staged city voxel construction preview with physical contact, exact cut/fill, connected road clearance and actual collision evidence (#46).
@@ -375,8 +377,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [0.0.27]: https://github.com/Plasius-LTD/gpu-world-generator/releases/tag/v0.0.27
 [0.1.0]: https://github.com/Plasius-LTD/gpu-world-generator/releases/tag/v0.1.0
 
-[Unreleased]: https://github.com/Plasius-LTD/gpu-world-generator/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/Plasius-LTD/gpu-world-generator/compare/v0.3.0...HEAD
 [0.1.1]: https://github.com/Plasius-LTD/gpu-world-generator/releases/tag/v0.1.1
 [0.1.2]: https://github.com/Plasius-LTD/gpu-world-generator/releases/tag/v0.1.2
 [0.1.3]: https://github.com/Plasius-LTD/gpu-world-generator/releases/tag/v0.1.3
 [0.2.0]: https://github.com/Plasius-LTD/gpu-world-generator/releases/tag/v0.2.0
+[0.3.0]: https://github.com/Plasius-LTD/gpu-world-generator/releases/tag/v0.3.0
