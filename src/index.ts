@@ -18,3 +18,5 @@ export * from "./render-adapter";
 export * from "./voxels";
 export * from "./world-atlas";
 export * from "./world-streaming";
+
+export * from "./world-natural-epoch";

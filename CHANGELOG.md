@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Add bounded versioned natural catchment and daily snow/thaw reducers with conserved water/chaos transport, revision fences and replay hashes (#47).
+
 ## [0.2.0] - 2026-12-27
 
 - Reject invalid hex ring counts with `RangeError` in `generateHexGrid` and `generateTemperateMixedForest`. This pre-1.0 minor change preserves the forest's nullish default of six and all valid grids.
