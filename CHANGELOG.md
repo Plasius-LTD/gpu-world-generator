@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Project trusted settled daily rain/snow into exact host-authored bounded local precipitation intervals, with conserved litres, deterministic receipt verification and local intensity/dry/outside sampling (#79).
+
 ## [0.3.0] - 2027-01-02
 
 - Add bounded civil stock/transport/maintenance daily epochs with shared road wear and capacity, explicit unmet demand and exact conservation (#74).
