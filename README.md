@@ -76,6 +76,38 @@ mutable edit log can preserve the accepted world/ledger conservation rule.
 Dirty-address derivation includes the one-metre local sampling halo, including
 wrapped seam neighbours, so cached meshes cannot retain stale boundary samples.
 
+### Bounded city physical construction preview
+
+`previewWorldCityConstructionV2` applies four actual disposable occupancy
+stages to a pinned 10 m × 10 m × 32 m cell-centred voxel slab: earthworks,
+foundation, explicit structure cells and connected road finish. It checks
+dry terrain/cut/fill limits, approved editable masks and materials, contiguous
+foundation support, face-connected structural anchors, entry/road headroom
+and non-overlapping footprints. The final result includes the existing
+voxel-block collision mesh and exact cell/volume evidence.
+
+```js
+import {
+  hashWorldCityPreviewSourceV2,
+  previewWorldCityConstructionV2,
+} from "@plasius/gpu-world-generator";
+
+// The host verifies and independently pins this source digest.
+const sourceHash = await hashWorldCityPreviewSourceV2(source);
+const preview = await previewWorldCityConstructionV2({
+  ...authoredPlan,
+  schemaVersion: 2,
+  source,
+  expectedSourceHash: sourceHash,
+  expectedAtlasRevision: source.atlasRevision,
+  expectedEditRevision: source.editRevision,
+});
+```
+
+See the [city physical preview design](./docs/design/city-physical-preview.md).
+This preview does not grant rights, price or reserve resources, simulate
+structural loads/hydrology, mutate world state or perform cross-slab work.
+
 ### Verified bounded v2 layer composition
 
 `composeWorldAtlasLayerManifestV2` independently replays bounded cave,
