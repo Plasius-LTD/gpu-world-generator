@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Add bounded staged city voxel construction preview with physical contact, exact cut/fill, connected road clearance and actual collision evidence (#46).
 - Add verified bounded atlas layer composition and exact tile/slab descriptor selection with source pins, full deterministic replays and fixed cumulative layer order (#46).
 - Add versioned authored regional culture profiles, deterministic settlement placement metrics and connected road index with wrapped ownership (#46).
 - Add bounded content-addressed subterranean graph baking with deterministic cave connectivity, geology, groundwater, support, and cross-tile/seam ownership (#46).
