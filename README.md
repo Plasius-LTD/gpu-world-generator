@@ -76,6 +76,36 @@ mutable edit log can preserve the accepted world/ledger conservation rule.
 Dirty-address derivation includes the one-metre local sampling halo, including
 wrapped seam neighbours, so cached meshes cannot retain stale boundary samples.
 
+### Authored v2 regional culture and settlement roads
+
+`bakeWorldRegionalCivilIndexV2` accepts exactly eleven versioned, trusted
+culture profiles and bounded authored 100 m terrain samples. It qualifies
+contiguous wrapped cultural cores, weighted settlement suitability, mutually
+compatible frontiers and a hard per-culture diaspora cap. Final settlement
+descriptors retain approved profile references and have connected planned
+road paths within explicitly authored network groups. The index distinguishes
+wet crossing eligibility from land roads, deduplicates shared segments and
+preserves single owner and cross-tile references. No actual culture values,
+road structures, territorial authority or world stocks are generated.
+
+```js
+import { bakeWorldRegionalCivilIndexV2 } from "@plasius/gpu-world-generator";
+
+const index = await bakeWorldRegionalCivilIndexV2({
+  schemaVersion: 2,
+  worldId: "origin-shard",
+  atlasRevision,
+  generatorVersion,
+  terrainHash,
+  profiles, // exactly eleven trusted WorldCultureProfileV1 records
+  cells, // <= 4,096 trusted authored terrain cells
+});
+```
+
+See the [regional civil index design](./docs/design/regional-civil-index.md)
+for placement metrics, eligibility, route topology, deterministic replay and
+remaining full atlas-v2 requirements.
+
 ### Bounded v2 subterranean graph
 
 `bakeWorldSubterraneanIndexV2` creates an immutable, content-addressed sparse

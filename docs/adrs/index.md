@@ -13,3 +13,4 @@
 - [ADR-0011: Hosted OIDC Package Publication](./adr-0011-hosted-oidc-package-publication.md)
 - [ADR-0012: Bounded Natural Catchment Reducers](./adr-0012-bounded-natural-catchment-reducers.md)
 - [ADR-0013: Bounded Sparse Subterranean Graph](./adr-0013-sparse-subterranean-graph.md)
+- [ADR-0014: Authored Regional Culture and Settlement Road Index](./adr-0014-authored-regional-civil-bake.md)
