@@ -30,3 +30,5 @@ export * from "./world-layer-manifest";
 export * from "./world-city-preview";
 
 export * from "./world-cave-physical-preview";
+
+export * from "./world-civil-transport-epoch";
