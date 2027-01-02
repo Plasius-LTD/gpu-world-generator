@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Add versioned authored regional culture profiles, deterministic settlement placement metrics and connected road index with wrapped ownership (#46).
 - Add bounded content-addressed subterranean graph baking with deterministic cave connectivity, geology, groundwater, support, and cross-tile/seam ownership (#46).
 - Add bounded versioned natural catchment and daily snow/thaw reducers with conserved water/chaos transport, revision fences and replay hashes (#47).
 
