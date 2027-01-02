@@ -28,6 +28,7 @@ export * from "./world-regional-civil";
 export * from "./world-layer-manifest";
 
 export * from "./world-city-preview";
+export * from "./world-city-stage-settlement";
 
 export * from "./world-cave-physical-preview";
 

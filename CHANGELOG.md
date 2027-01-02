@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Add bounded civil stock/transport/maintenance daily epochs with shared road wear and capacity, explicit unmet demand and exact conservation (#74).
 - Add bounded physical cave carving/support and stitched voxel collision preview across loaded horizontal-wrap and vertical slab boundaries (#46).
 - Add bounded staged city voxel construction preview with physical contact, exact cut/fill, connected road clearance and actual collision evidence (#46).
+- Prepare/revalidate host-approved exact city stage and latest-stage inverse candidates with selected-chain, revision, occupancy, material and native collision evidence (#76).
 - Add verified bounded atlas layer composition and exact tile/slab descriptor selection with source pins, full deterministic replays and fixed cumulative layer order (#46).
 - Add versioned authored regional culture profiles, deterministic settlement placement metrics and connected road index with wrapped ownership (#46).
 - Add bounded content-addressed subterranean graph baking with deterministic cave connectivity, geology, groundwater, support, and cross-tile/seam ownership (#46).
