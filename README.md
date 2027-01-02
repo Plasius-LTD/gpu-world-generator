@@ -330,6 +330,19 @@ generation, material erosion/collapse, changing channel geometry and global
 reconciliation remain future slices of #47; live world authority and feature
 rollout stay in the host.
 
+### Bounded settled local precipitation
+
+`prepareWorldLocalPrecipitation` rederives an exact committed natural day
+against independently trusted host input/output hashes and revision.
+A host supplies a local metre footprint and bounded half-open world-second
+intervals whose exact rain/snow litres sum to that node's settled
+precipitation. `sampleWorldLocalPrecipitation` then checks the independently
+expected current receipt and returns regional local phase and liquid-
+equivalent intensity (mm per world hour), or explicit zero intensity
+outside the footprint/interval. No climate generator, new authoritative
+scheduler, clock, mutation, particle simulation or production weather
+is introduced. See [local precipitation projection](./docs/design/local-precipitation-projection.md).
+
 ### Zoned Streaming and Residency
 
 `planWorldView(...)` applies the fixed 0.5 m, 1 m, 5 m, 25 m, and 100 m

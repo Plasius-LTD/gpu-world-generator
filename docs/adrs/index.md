@@ -19,3 +19,5 @@
 - [ADR-0017: Bounded Physical Cave Materialization Preview](./adr-0017-cave-physical-materialization.md)
 - [ADR-0018: Bounded Civil Stock, Transport and Road Wear Epoch](./adr-0018-civil-transport-epoch.md)
 - [ADR-0019: Exact City Stage Settlement Candidates](./adr-0019-city-stage-settlement.md)
+
+- [ADR-0020: Project settled precipitation without generating weather](adr-0020-settled-local-precipitation-projection.md)
