@@ -17,3 +17,4 @@
 - [ADR-0015: Verified Bounded Layer Composition](./adr-0015-bounded-layer-manifest.md)
 - [ADR-0016: Bounded City Physical-Contact Preview](./adr-0016-city-physical-preview.md)
 - [ADR-0017: Bounded Physical Cave Materialization Preview](./adr-0017-cave-physical-materialization.md)
+- [ADR-0018: Bounded Civil Stock, Transport and Road Wear Epoch](./adr-0018-civil-transport-epoch.md)
