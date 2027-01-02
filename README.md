@@ -76,6 +76,47 @@ mutable edit log can preserve the accepted world/ledger conservation rule.
 Dirty-address derivation includes the one-metre local sampling halo, including
 wrapped seam neighbours, so cached meshes cannot retain stale boundary samples.
 
+### Bounded natural catchments and daily epochs
+
+The standalone v2 natural-state slice exposes pure `solveWorldHydrologyChaosCatchment`
+(immediate dirty catchment, existing daily discharge allowance) and
+`advanceWorldNaturalEpoch` (exactly one subsequent day, trusted weather forcing).
+Both receive a finite host-authored catchment snapshot with atlas, catchment and
+revision fences. Water/snow and chaos use exact integer source/sink accounting;
+explicit boundary exports preserve closure and directed drainage must be acyclic.
+The reducers emit immutable state, pool depths, ordered transfers, opposite
+90-day seasons and reproducible SHA-256 receipts. They read no clock or storage,
+change no flags, and are not an authoritative server or full atlas-v2 bake.
+
+```js
+import {
+  advanceWorldNaturalEpoch,
+  solveWorldHydrologyChaosCatchment,
+} from "@plasius/gpu-world-generator";
+
+// snapshot and weather are trusted host-authored v2 data, not client input.
+const dirty = await solveWorldHydrologyChaosCatchment({
+  snapshot,
+  expectedRevision: snapshot.revision,
+  expectedAtlasRevision: snapshot.atlasRevision,
+  expectedCatchmentId: snapshot.catchmentId,
+});
+const next = await advanceWorldNaturalEpoch({
+  snapshot: dirty.snapshot,
+  expectedRevision: dirty.snapshot.revision,
+  expectedAtlasRevision: dirty.snapshot.atlasRevision,
+  expectedCatchmentId: dirty.snapshot.catchmentId,
+  toWorldDay: dirty.snapshot.worldDay + 1,
+  weather,
+});
+```
+
+See the [portable natural catchment design](./docs/design/natural-catchment-reducer.md)
+for units, graph constraints, and deterministic three-year qualification. Weather
+generation, material erosion/collapse, changing channel geometry and global
+reconciliation remain future slices of #47; live world authority and feature
+rollout stay in the host.
+
 ### Zoned Streaming and Residency
 
 `planWorldView(...)` applies the fixed 0.5 m, 1 m, 5 m, 25 m, and 100 m
