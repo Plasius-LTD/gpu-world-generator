@@ -20,3 +20,5 @@ export * from "./world-atlas";
 export * from "./world-streaming";
 
 export * from "./world-natural-epoch";
+
+export * from "./world-subterranean";

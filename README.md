@@ -76,6 +76,36 @@ mutable edit log can preserve the accepted world/ledger conservation rule.
 Dirty-address derivation includes the one-metre local sampling halo, including
 wrapped seam neighbours, so cached meshes cannot retain stale boundary samples.
 
+### Bounded v2 subterranean graph
+
+`bakeWorldSubterraneanIndexV2` creates an immutable, content-addressed sparse
+cave graph from trusted geology samples, not from a player request. The
+additive slice retains v1's world topology and ownership, including wrapped
+X adjacency, half-open local zones and signed 32 m slab indices. It emits
+stable node/edge/component identities, per-tile cross-boundary references,
+entrance and support evidence, and potential groundwater paths and pooling
+locations without creating water, chaos or deposit stocks.
+
+```js
+import { bakeWorldSubterraneanIndexV2 } from "@plasius/gpu-world-generator";
+
+const index = await bakeWorldSubterraneanIndexV2({
+  schemaVersion: 2,
+  worldId: "origin-shard",
+  atlasRevision,
+  generatorVersion,
+  geologySeed,
+  geologyHash,
+  minimumFormationPermille,
+  minimumSupportPermille,
+  cells, // <= 16,384 trusted authored geology samples
+});
+```
+
+See the [subterranean graph design](./docs/design/subterranean-graph.md) for
+classification, explicit source/ownership constraints and the bounded replay
+qualification. This is not a full atlas-v2 bake or cave collision/mesh service.
+
 ### Bounded natural catchments and daily epochs
 
 The standalone v2 natural-state slice exposes pure `solveWorldHydrologyChaosCatchment`
