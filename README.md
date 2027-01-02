@@ -76,6 +76,33 @@ mutable edit log can preserve the accepted world/ledger conservation rule.
 Dirty-address derivation includes the one-metre local sampling halo, including
 wrapped seam neighbours, so cached meshes cannot retain stale boundary samples.
 
+### Bounded physical cave materialization preview
+
+`previewWorldCavePhysicalMaterializationV2` verifies a pinned sparse cave
+graph and up to four trusted loaded cell-centred local voxel slabs. Explicit
+chamber/passage dimensions and material/support palettes create real dry
+air volume and retained solid supports. It rejects wet/unknown/protected or
+unsupported conditions, missing neighbors, blocked connectivity and finite
+budgets. Actual existing voxel-block collision meshes suppress internal faces
+across loaded wrapped X and signed vertical slab boundaries.
+
+```js
+import { previewWorldCavePhysicalMaterializationV2 } from "@plasius/gpu-world-generator";
+
+const preview = await previewWorldCavePhysicalMaterializationV2({
+  ...authoredCavePlan,
+  schemaVersion: 2,
+  atlasRevision,
+  index,
+  expectedIndexHash, // trusted host pin
+  sources, // pinned, loaded local occupancy/mask evidence
+});
+```
+
+The result is disposable physical occupancy, collision and replay evidence,
+not global cave materialization, surface access, load-bearing simulation or
+authority to alter terrain. See [physical cave preview design](./docs/design/cave-physical-preview.md).
+
 ### Bounded city physical construction preview
 
 `previewWorldCityConstructionV2` applies four actual disposable occupancy
