@@ -24,3 +24,5 @@ export * from "./world-natural-epoch";
 export * from "./world-subterranean";
 
 export * from "./world-regional-civil";
+
+export * from "./world-layer-manifest";

@@ -76,6 +76,37 @@ mutable edit log can preserve the accepted world/ledger conservation rule.
 Dirty-address derivation includes the one-metre local sampling halo, including
 wrapped seam neighbours, so cached meshes cannot retain stale boundary samples.
 
+### Verified bounded v2 layer composition
+
+`composeWorldAtlasLayerManifestV2` independently replays bounded cave,
+regional civil and natural results against trusted source pins, verifies
+legacy v1 overview/tile-index bytes and checksum evidence, and produces a
+content-addressed **partial** layer manifest with the fixed cumulative order.
+Its explicit `bounded-layer-slice` qualification excludes publishing or claiming
+a complete v2 atlas. All existing v1 contracts remain unchanged.
+
+```js
+import {
+  composeWorldAtlasLayerManifestV2,
+  selectWorldAtlasLayerDescriptorsV2,
+} from "@plasius/gpu-world-generator";
+
+const bundle = await composeWorldAtlasLayerManifestV2(verifiedSourceEvidence);
+const selection = await selectWorldAtlasLayerDescriptorsV2({
+  bundle,
+  expectedManifestHash, // independently trusted immutable host pin
+  expectedAtlasRevision,
+  tile: { tx: 0, tz: 1 },
+  slabY: -2,
+  maxDescriptorCount: 512,
+});
+```
+
+Selection emits exact tile/slab cave references, civil surface descriptors and
+nonspatial natural references with ownership and a finite budget. It does not
+materialize physical geometry or authorize a world action. See
+[bounded composition design](./docs/design/bounded-layer-manifest.md).
+
 ### Authored v2 regional culture and settlement roads
 
 `bakeWorldRegionalCivilIndexV2` accepts exactly eleven versioned, trusted
